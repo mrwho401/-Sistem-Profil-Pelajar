@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Profil Pelajar</title>
+    <style>
+        /* Gaya Asas & Latar Belakang Gradient */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        /* Rekabentuk Kad Utama */
+        .container {
+            width: 100%;
+            max-width: 480px;
+            background: #ffffff;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Gaya Tajuk */
+        h1 {
+            font-size: 24px;
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* Susunan Ruang Input */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+            font-size: 14px;
+        }
+
+        /* Elemen Input dan Select Box */
+        input, select {
+            width: 100%;
+            padding: 12px 16px;
+            box-sizing: border-box;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #334155;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Gaya Butang */
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(59, 130, 246, 0.2);
+        }
+
+        button:hover {
+            background-color: #2563eb;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        /* Kad Paparan Hasil (Mula-mula Tersembunyi) */
+        #hasil-paparan {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        #hasil-paparan h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: #166534;
+            font-size: 18px;
+            border-bottom: 1.5px solid #bbf7d0;
+            padding-bottom: 8px;
+        }
+
+        #hasil-paparan p {
+            margin: 10px 0;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        #hasil-paparan strong {
+            color: #475569;
+            width: 80px;
+            display: inline-block;
+        }
+
+        /* Animasi Lancar semasa Data Dipaparkan */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- 1. Paparan Tajuk -->
+        <h1>Sistem Profil Pelajar</h1>
+
+        <!-- 2. Borang Maklumat Pelajar -->
+        <form id="borangPelajar">
+            <div class="input-group">
+                <label for="namaPelajar">Nama Pelajar</label>
+                <input type="text" id="namaPelajar" placeholder="Masukkan nama penuh" required>
+            </div>
+
+            <div class="input-group">
+                <label for="programPelajar">Program Pengajian</label>
+                <!-- 3. Elemen Select Option -->
+                <select id="programPelajar" required>
+                    <option value="" disabled selected>Sila pilih program</option>
+                    <option value="Multimedia">Multimedia</option>
+                    <option value="Rangkaian">Rangkaian</option>
+                    <option value="CADD">CADD</option>
+                    <option value="Perisian">Perisian</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="emelPelajar">Alamat E-mel</label>
+                <input type="email" id="emelPelajar" placeholder="contoh@email.com" required>
+            </div>
+
+            <!-- 4. Butang Papar Maklumat -->
+            <button type="button" onclick="paparMaklumat()">Papar Maklumat</button>
+        </form>
+
+        <!-- 5. Bahagian Paparan Menggunakan JavaScript -->
+        <div id="hasil-paparan">
+            <h3>Profil Pelajar</h3>
+            <p><strong>Nama:</strong> <span id="outputNama"></span></p>
+            <p><strong>Program:</strong> <span id="outputProgram"></span></p>
+            <p><strong>E-mel:</strong> <span id="outputEmel"></span></p>
+        </div>
+    </div>
+
+    <!-- Logik JavaScript -->
+    <script>
+        function paparMaklumat() {
+            // Mengambil nilai daripada borang
+            const nama = document.getElementById('namaPelajar').value.trim();
+            const program = document.getElementById('programPelajar').value;
+            const emel = document.getElementById('emelPelajar').value.trim();
+
+            // Memastikan pengguna mengisi semua medan sebelum memaparkan data
+            if(nama === "" || program === "" || emel === "") {
+                alert("Sila lengkapkan semua maklumat borang terlebih dahulu.");
+                return;
+            }
+
+            // Memasukkan nilai ke dalam elemen output
+            document.getElementById('outputNama').innerText = nama;
+            document.getElementById('outputProgram').innerText = program;
+            document.getElementById('outputEmel').innerText = emel;
+
+            // Memaparkan kotak keputusan
+            document.getElementById('hasil-paparan').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
