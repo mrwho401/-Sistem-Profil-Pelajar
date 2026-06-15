@@ -188,13 +188,21 @@
             const program = document.getElementById('programPelajar').value;
             const emel = document.getElementById('emelPelajar').value.trim();
 
-            // Memastikan pengguna mengisi semua medan sebelum memaparkan data
+            // 1. Memastikan pengguna mengisi semua medan kosong
             if(nama === "" || program === "" || emel === "") {
                 alert("Sila lengkapkan semua maklumat borang terlebih dahulu.");
                 return;
             }
 
-            // Memasukkan nilai ke dalam elemen output
+            // 2. Memastikan format e-mel adalah betul menggunakan Regex
+            const formatEmel = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!formatEmel.test(emel)) {
+                alert("Sila masukkan format alamat e-mel yang sah (Contoh: nama@domain.com).");
+                document.getElementById('emelPelajar').focus();
+                return;
+            }
+
+            // Memasukkan nilai ke dalam elemen output jika semua pengesahan sah
             document.getElementById('outputNama').innerText = nama;
             document.getElementById('outputProgram').innerText = program;
             document.getElementById('outputEmel').innerText = emel;
